@@ -47,6 +47,7 @@ public class MainCP3
 //		IJ.openImage( "/Users/tinevez/Desktop/R2_oneC-crop-1.tif" ).show();
 //		IJ.openImage( "/Users/tinevez/Desktop/R2_multiC-crop-1.tif" ).show();
 		IJ.openImage( "http://imagej.net/images/blobs.gif" ).show();
+		//IJ.openImage( "../data_tests/041825_crop-small.tif" ).show();
 //		IJ.openImage( "samples/test.tif" ).show();
 		ij.command().run( CellposeAppose.class, true );
 	}

@@ -170,6 +170,7 @@ public class CellposeAppose extends DynamicCommand implements Initializable
 	private String mode_3d = "None"; // mode 3D of CP to use, only for 3D image
 
 	private boolean is3D = false;
+	
 
 	@Parameter( visibility=ItemVisibility.NORMAL, label="Stitch threshold", min="0.0", max="1.0", description="2D+stitch mode only: IOU threshold to stitch labels together along the Z-axis" )
 	private Double stitch_threshold = 0.1; 
@@ -177,7 +178,8 @@ public class CellposeAppose extends DynamicCommand implements Initializable
 	@Parameter( visibility=ItemVisibility.NORMAL, label="Flow3d smooth", min="0", description="3D mode only: Gaussian smoothing sigma applied on flows." ) 
 	private Integer flow3d_smooth = 0; // gaussian smooth of 3D flows
 	
-	
+	@Parameter( visibility=ItemVisibility.NORMAL, label="Account for anisotropy", description="In 3D mode, resize the image in Z to account for the x,y vs z pixel size anisotropy" ) 
+	private boolean do_anisotropy = true;
 	// ---------
 	
 	@Parameter(visibility=ItemVisibility.MESSAGE, label=" ", persist = false)
@@ -410,6 +412,8 @@ public class CellposeAppose extends DynamicCommand implements Initializable
 			final List<Integer> channels = Arrays.asList(
 					convertChannelChoiceToInt( cyto_channel, true ),
 					convertChannelChoiceToInt( nuclei_channel, true ) );
+			
+			final double ani = do_anisotropy ? anisotropy: 1.0;
 		
 			final Cellpose3Parameters params = Cellpose3Parameters.builder()
 					.model(cp_model)
@@ -424,6 +428,7 @@ public class CellposeAppose extends DynamicCommand implements Initializable
 					.tileOverlap( tile_overlap )
 					.computeFlows( compute_flows )
 					.do3D( use3d )
+					.anisotropy( ani )
 					.stitchThreshold( stitch_threshold )
 					.flow3dSmooth( flow3d_smooth )
 					.nIter( niter )

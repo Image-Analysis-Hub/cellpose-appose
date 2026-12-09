@@ -172,6 +172,8 @@ public class CellposeSAMAppose extends DynamicCommand implements Initializable
 	@Parameter( visibility=ItemVisibility.NORMAL, label="Flow3d smooth", min="0", description="3D mode only: Gaussian smoothing sigma applied on flows." ) 
 	private Integer flow3d_smooth = 0; // gaussian smooth of 3D flows
 	
+	@Parameter( visibility=ItemVisibility.NORMAL, label="Account for anisotropy", description="In 3D mode, resize the image in Z to account for the x,y vs z pixel size anisotropy" ) 
+	private boolean do_anisotropy = true;
 
 	// ---------
 	
@@ -394,6 +396,8 @@ public class CellposeSAMAppose extends DynamicCommand implements Initializable
 				
 		try
 		{
+			final double ani = do_anisotropy ? anisotropy: 1.0;
+			
 			final Cellpose4Parameters params = Cellpose4Parameters.builder()
 					.model(cp_model)
 					.customModel(custom_model)
@@ -411,6 +415,7 @@ public class CellposeSAMAppose extends DynamicCommand implements Initializable
 					.do3D( use3d )
 					.stitchThreshold( stitch_threshold )
 					.flow3dSmooth( flow3d_smooth )
+					.anisotropy(ani)
 					.nIter( niter )
 					.useGpu(useGPU)
 					.torchVersion(torchVersion)
